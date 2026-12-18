@@ -10,14 +10,12 @@ export default function PrivacyPolicyPage() {
       <div className="card">
         <h3>1. Information We Collect</h3>
         <p>
-          When you submit a contact enquiry, training enrollment, or job application
-          (including resumes), we collect your name, email, phone number, and
+          When you submit a contact enquiry, we collect your name, email, phone number, and
           submitted details solely to respond to your request.
         </p>
         <h3>2. How We Use &amp; Protect Data</h3>
         <p>
-          Submitted records are stored securely in Google Cloud Firestore / Firebase
-          Storage and protected by role-based access controls and reCAPTCHA spam
+          Submitted records are stored securely in Google Cloud Firestore and protected by role-based access controls and reCAPTCHA spam
           prevention. We never sell or rent your personal information.
         </p>
         <h3>3. Contact &amp; Deletion Requests</h3>

@@ -1,16 +1,13 @@
-import { blogPosts, programs, services } from "../lib/data";
+import { blogPosts, services } from "../lib/data";
 
 export default function sitemap() {
   const base = process.env.NEXT_PUBLIC_SITE_URL || "https://www.bizbein.com";
   const staticRoutes = [
     "",
     "/services",
-    "/training",
     "/about",
-    "/careers",
     "/contact",
     "/blog",
-    "/verify-certificate",
     "/privacy-policy",
     "/terms",
   ].map((route) => ({
@@ -23,15 +20,10 @@ export default function sitemap() {
     lastModified: new Date(),
   }));
 
-  const programRoutes = programs.map((p) => ({
-    url: `${base}/training/${p.slug}`,
-    lastModified: new Date(),
-  }));
-
   const blogRoutes = blogPosts.map((b) => ({
     url: `${base}/blog/${b.slug}`,
     lastModified: new Date(b.date),
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...programRoutes, ...blogRoutes];
+  return [...staticRoutes, ...serviceRoutes, ...blogRoutes];
 }

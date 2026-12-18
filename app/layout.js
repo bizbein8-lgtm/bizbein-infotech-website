@@ -9,33 +9,38 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.bizbein.com";
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "BizBein Innovations | IT Services & Industrial Training in Zirakpur",
+    default: "BizBein Innovations | Website Development & Digital Marketing in Zirakpur",
     template: "%s | BizBein Innovations",
   },
   description:
-    "Web, mobile app, AI, cybersecurity and automation services for businesses, plus 45-day & 6-month industrial training in Zirakpur, Punjab.",
+    "Single-page and multi-page websites for restaurants, hotels, real estate, e-commerce and schools, plus Instagram handling, SEO and digital marketing from Zirakpur, Punjab.",
   keywords: [
     "BizBein Innovations",
-    "IT company Zirakpur",
-    "Next.js development Punjab",
-    "45 days industrial training Zirakpur",
-    "6 months training Chandigarh",
-    "Cybersecurity VAPT",
+    "website development Zirakpur",
+    "web design Mohali Chandigarh",
+    "restaurant website",
+    "hotel website",
+    "real estate website",
+    "ecommerce website development",
+    "school website design",
+    "Instagram handling",
+    "SEO services Punjab",
+    "digital marketing agency Zirakpur",
   ],
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: siteUrl,
     siteName: "BizBein Innovations Pvt. Ltd.",
-    title: "BizBein Innovations | IT Services & Industrial Training",
+    title: "BizBein Innovations | Websites & Digital Marketing",
     description:
-      "Building digital products for businesses and industry-ready engineering talent in Zirakpur, Punjab.",
+      "Websites for restaurants, hotels, real estate, e-commerce and schools, plus Instagram, SEO and digital marketing.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "BizBein Innovations | IT Services & Training",
+    title: "BizBein Innovations | Websites & Digital Marketing",
     description:
-      "Web, mobile, AI, cybersecurity services & industrial training programs.",
+      "Single-page & multi-page websites, Instagram handling, SEO and digital marketing.",
   },
 };
 

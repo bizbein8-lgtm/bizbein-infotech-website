@@ -1,35 +1,29 @@
 # BizBein Innovations Pvt. Ltd. Website
 
-Next.js 14 (App Router, JavaScript) full-stack website for **BizBein Innovations Pvt. Ltd.** (Zirakpur, Punjab) — covering IT Services, Industrial Training, Careers, Blog, Certificate Verification, and a Firebase-protected Admin Portal.
+Next.js 14 (App Router, JavaScript) website for **BizBein Innovations Pvt. Ltd.** (Zirakpur, Punjab). The site presents only the IT services the company offers.
 
-## Features
-- **Pages**: Home, IT Services (`/services`, `/services/[slug]`), Training (`/training`, `/training/[slug]`), About & Awards (`/about`), Blog (`/blog`, `/blog/[slug]`), Careers (`/careers`), Contact (`/contact`), Verify Certificate (`/verify-certificate`), Privacy Policy, Terms, 404, and Admin Portal (`/admin`).
-- **Backend APIs**:
-  - `POST /api/contact` — saves enquiry to Firestore + sends Resend email notification
-  - `GET/POST/DELETE /api/jobs` — public listing, admin-protected creation/deletion
-  - `GET/POST /api/applications` — resume upload to Firebase Storage + Firestore + email notification
-  - `GET /api/programs` — returns training programs and tracks
-  - `GET/POST /api/training-enrollment` — student enrollment + email notification
-  - `GET/POST /api/verify-certificate?id=` — certificate lookup & admin issuance
-  - `GET /api/admin/overview` — admin-protected dashboard data
-- **Security & SEO**: Firebase ID token & role verification, IP rate limiting, Google reCAPTCHA verification, `sitemap.xml`, `robots.txt`, dynamic Open Graph image, `next/image`, Framer Motion scroll-reveal (with `prefers-reduced-motion` support), Google Analytics, and WhatsApp click-to-chat.
+## Services shown
+- **Website Development**: Single Page Websites, Multi-Page Websites
+- **Websites for Your Industry**: Restaurant & Hotel, Real Estate, E-commerce, School & University
+- **Grow Online**: Instagram Handling, SEO, Digital Marketing
 
-## Local Setup
-1. Copy `.env.example` to `.env.local` and fill in your Firebase, Resend, reCAPTCHA, and GA4 keys. (Without keys, the site still builds and runs using built-in fallback data in `lib/data.js`.)
-2. Install & run:
+## Pages
+Home, Services (`/services`, `/services/[slug]`), About, Blog (`/blog`, `/blog/[slug]`), Contact, Privacy Policy, Terms, 404 and a Firebase-protected Admin page (`/admin`) that lists contact enquiries.
+
+## Backend
+- `POST /api/contact`: saves the enquiry to Firestore and sends a Resend email notification (rate-limited, reCAPTCHA-protected)
+- `GET /api/admin/overview`: admin-only list of enquiries
+
+## Editing content
+Almost all text lives in **`lib/data.js`**: services, stats, team, awards, blog posts and company details. Add or edit a service there and its pages, navigation, footer links, contact dropdown and sitemap update automatically. Icons are mapped per service in `lib/icons.js`.
+
+## Local setup
+1. Copy `.env.example` to `.env.local` and fill in keys (the site runs without them; enquiries are then held in memory only).
+2. Run:
    ```bash
    npm install
    npm run dev
    ```
 
-## GitHub & Vercel Deployment
-1. Push to GitHub:
-   ```bash
-   git init
-   git add .
-   git commit -m "Complete BizBein full-stack website"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/<your-repo>.git
-   git push -u origin main
-   ```
-2. Import the GitHub repository in **Vercel**, add all environment variables from `.env.example` in **Project Settings → Environment Variables**, and attach your custom domain (`www.bizbein.com`) under **Settings → Domains**.
+## Deployment
+Push to GitHub, import the repo in Vercel, add the environment variables from `.env.example`, and attach your domain.

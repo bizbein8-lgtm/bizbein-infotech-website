@@ -8,13 +8,6 @@ export async function GET(request) {
     return NextResponse.json({ error: auth.error }, { status: auth.status });
   }
 
-  const [jobs, enquiries, applications, enrollments, certificates] = await Promise.all([
-    listCollection("jobs"),
-    listCollection("enquiries"),
-    listCollection("applications"),
-    listCollection("enrollments"),
-    listCollection("certificates"),
-  ]);
-
-  return NextResponse.json({ jobs, enquiries, applications, enrollments, certificates });
+  const enquiries = await listCollection("enquiries");
+  return NextResponse.json({ enquiries });
 }

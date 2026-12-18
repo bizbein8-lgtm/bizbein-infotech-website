@@ -19,7 +19,7 @@ export default function ServiceDetailPage({ params }) {
   return (
     <main className="wrap sec">
       <Link href="/services" style={{ color: "var(--r)", fontWeight: 600 }}>
-        ← All IT Services
+        ← All Services
       </Link>
       <h1 className="h1" style={{ marginTop: 12 }}>
         {service.title}
@@ -42,15 +42,15 @@ export default function ServiceDetailPage({ params }) {
 
         <div className="card">
           <small>Typical timeline: {service.timeline}</small>
-          <h3>Technology stack</h3>
+          <h3>Features &amp; tools</h3>
           <div className="tags" style={{ marginTop: 12 }}>
             {service.stack.map((tech) => (
               <span key={tech}>{tech}</span>
             ))}
           </div>
           <div style={{ marginTop: 24 }}>
-            <Link href="/contact" className="btn">
-              Request proposal for {service.title}
+            <Link href={`/contact?service=${service.slug}`} className="btn">
+              Get a quote for {service.title}
             </Link>
           </div>
         </div>

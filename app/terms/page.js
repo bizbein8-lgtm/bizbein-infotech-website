@@ -8,17 +8,17 @@ export default function TermsPage() {
       <h1 className="h1">Terms of Service</h1>
       <p className="lead">Last updated: December 2026 · {company.name}</p>
       <div className="card">
-        <h3>1. IT Services &amp; Deliverables</h3>
+        <h3>1. Services &amp; Deliverables</h3>
         <p>
-          All client software, web, mobile, and cybersecurity engagements are
-          governed by a mutually signed Statement of Work (SOW) specifying scope,
+          All website development, Instagram handling, SEO and digital marketing
+          engagements are governed by a mutually signed Statement of Work (SOW) specifying scope,
           timelines, and payment milestones.
         </p>
-        <h3>2. Training Programs &amp; Certificates</h3>
+        <h3>2. Ongoing Services</h3>
         <p>
-          Training certificates are issued upon completion of required attendance
-          and project evaluation. Authenticity can be verified online via our
-          certificate verification portal.
+          Monthly services such as Instagram handling, SEO and digital marketing
+          are billed as agreed in the SOW. Results depend on many factors, so we
+          do not guarantee specific rankings, follower counts or sales figures.
         </p>
         <h3>3. Governing Law</h3>
         <p>

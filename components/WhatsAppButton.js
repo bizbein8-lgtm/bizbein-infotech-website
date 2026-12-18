@@ -5,7 +5,7 @@ import { company } from "../lib/data";
 export default function WhatsAppButton() {
   const phone = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || company.whatsapp;
   const href = `https://wa.me/${phone}?text=${encodeURIComponent(
-    "Hi BizBein team, I would like to know more about your IT services / training programs."
+    "Hi BizBein team, I would like to know more about your website and digital marketing services."
   )}`;
 
   return (

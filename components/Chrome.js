@@ -4,15 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { company, programs, services } from "../lib/data";
+import { company, services } from "../lib/data";
 
 const nav = [
   ["/", "Home"],
-  ["/services", "IT Services"],
-  ["/training", "Training"],
-  ["/about", "About & Awards"],
+  ["/services", "Services"],
+  ["/about", "About"],
   ["/blog", "Blog"],
-  ["/careers", "Careers"],
 ];
 
 export function Header() {
@@ -81,8 +79,8 @@ export function Footer() {
             <span>BizBein Innovations</span>
           </div>
           <p>
-            A technology and education company in Zirakpur, Punjab building digital
-            products and industry-ready talent.
+            An IT services company in Zirakpur, Punjab building websites and
+            growing businesses online.
           </p>
           <a
             href={company.linkedin}
@@ -94,21 +92,24 @@ export function Footer() {
           </a>
         </div>
         <div>
-          <h4>IT Services</h4>
-          {services.map((s) => (
-            <Link key={s.slug} href={`/services/${s.slug}`}>
-              {s.title}
-            </Link>
-          ))}
+          <h4>Websites</h4>
+          {services
+            .filter((s) => s.category !== "marketing")
+            .map((s) => (
+              <Link key={s.slug} href={`/services/${s.slug}`}>
+                {s.title}
+              </Link>
+            ))}
         </div>
         <div>
-          <h4>Training &amp; Verify</h4>
-          {programs.map((p) => (
-            <Link key={p.slug} href={`/training/${p.slug}`}>
-              {p.title}
-            </Link>
-          ))}
-          <Link href="/verify-certificate">Verify Certificate</Link>
+          <h4>Marketing</h4>
+          {services
+            .filter((s) => s.category === "marketing")
+            .map((s) => (
+              <Link key={s.slug} href={`/services/${s.slug}`}>
+                {s.title}
+              </Link>
+            ))}
         </div>
         <div>
           <h4>Contact &amp; Legal</h4>

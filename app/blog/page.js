@@ -5,7 +5,7 @@ import { blogPosts } from "../../lib/data";
 export const metadata = {
   title: "Blog & Insights",
   description:
-    "Engineering guides, cybersecurity checklists, and industrial training advice from BizBein Innovations.",
+    "Practical advice on websites, SEO and social media for growing businesses.",
 };
 
 export default function BlogPage() {
@@ -13,8 +13,7 @@ export default function BlogPage() {
     <main className="wrap sec">
       <h1 className="h1">Blog &amp; Insights</h1>
       <p className="lead">
-        Practical guides on Next.js engineering, cybersecurity, and student career
-        readiness from our Zirakpur team.
+        Practical guides on websites, SEO and social media from our Zirakpur team.
       </p>
       <div className="grid3" style={{ marginTop: 24 }}>
         {blogPosts.map((post, i) => (

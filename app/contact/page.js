@@ -1,19 +1,26 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import RecaptchaBox from "../../components/RecaptchaBox";
-import { company } from "../../lib/data";
+import { company, services } from "../../lib/data";
 
 export default function ContactPage() {
   const [form, setForm] = useState({
     name: "",
     email: "",
     phone: "",
-    type: "Business enquiry",
+    type: "General enquiry",
     message: "",
   });
   const [recaptchaToken, setRecaptchaToken] = useState("");
   const [status, setStatus] = useState({ type: "", text: "" });
   const [loading, setLoading] = useState(false);
+
+  // Pre-select the service when arriving from a service page (/contact?service=seo)
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get("service");
+    const match = services.find((s) => s.slug === slug);
+    if (match) setForm((f) => ({ ...f, type: match.title }));
+  }, []);
 
   async function onSubmit(e) {
     e.preventDefault();
@@ -31,7 +38,7 @@ export default function ContactPage() {
         type: "ok",
         text: "Message sent! We will contact you within one working day.",
       });
-      setForm({ name: "", email: "", phone: "", type: "Business enquiry", message: "" });
+      setForm({ name: "", email: "", phone: "", type: "General enquiry", message: "" });
     } catch (err) {
       setStatus({ type: "err", text: err.message });
     } finally {
@@ -44,8 +51,8 @@ export default function ContactPage() {
       <div>
         <h1 className="h1">Contact us</h1>
         <p className="lead">
-          Tell us what you need—IT product development, VAPT audit, or college
-          training. We reply within one working day.
+          Tell us about your website or marketing requirement. We reply within one
+          working day.
         </p>
         <p>
           <strong>Office:</strong> {company.address}
@@ -90,20 +97,20 @@ export default function ContactPage() {
           onChange={(e) => setForm({ ...form, phone: e.target.value })}
         />
         <select
-          aria-label="Enquiry type"
+          aria-label="Service you are interested in"
           value={form.type}
           onChange={(e) => setForm({ ...form, type: e.target.value })}
         >
-          <option>Business enquiry</option>
-          <option>Student training</option>
-          <option>College / FDP</option>
-          <option>Cybersecurity audit</option>
+          <option>General enquiry</option>
+          {services.map((svc) => (
+            <option key={svc.slug}>{svc.title}</option>
+          ))}
         </select>
         <textarea
           required
           rows="4"
           aria-label="Your message"
-          placeholder="Tell us about your project, batch, or requirement"
+          placeholder="Tell us about your business and what you need"
           value={form.message}
           onChange={(e) => setForm({ ...form, message: e.target.value })}
         />
